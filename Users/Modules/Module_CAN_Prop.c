@@ -154,8 +154,8 @@ void CAN1_SendData(void *argument)
 {
 	static TickType_t xLastWakeTime;
 	static uint8_t prop_idx = 0;    // 轮询下标：0~3 单路轮发
-  static uint8_t snap_buf[4][8];  // 整轮快照缓冲区：4路*8字节，保证同一轮数值完全一致
-  static uint8_t snap_devid[4];   // 对应设备ID快照
+	static uint8_t snap_buf[4][8];  // 整轮快照缓冲区：4路*8字节，保证同一轮数值完全一致
+	static uint8_t snap_devid[4];   // 对应设备ID快照
 	xLastWakeTime = xTaskGetTickCount();
 
 	for(;;)
@@ -180,11 +180,7 @@ void CAN1_SendData(void *argument)
         }
 
         // 锁外执行CAN发送，不占用共享资源锁
-        Prop_Ctrol.Manual_V_RES[prop_idx] = CAN1_Send_Msg(
-            snap_buf[prop_idx], 
-            8, 
-            snap_devid[prop_idx] + 0x0501EF70
-        );
+        Prop_Ctrol.Manual_V_RES[prop_idx] = CAN1_Send_Msg(snap_buf[prop_idx], 8, snap_devid[prop_idx] + 0x0501EF70);
 
         // 下标轮询
         prop_idx++;
@@ -197,44 +193,6 @@ void CAN1_SendData(void *argument)
 		    vTaskDelayUntil(&xLastWakeTime, pdMS_TO_TICKS(12));
 	}
 }
-//void CAN1_SendData(void *argument)
-//{
-//	static TickType_t xLastWakeTime;
-//	static uint8_t prop_idx = 0;   // 轮询下标：0~3 单路轮发
-//	xLastWakeTime = xTaskGetTickCount();
-//	uint8_t tx_buf[8];
-//	uint8_t dev_id;
-
-//	for(;;)
-//	{
-//			// 1. 互斥锁仅保护共享数据读取、组包，拷贝到局部变量后立即解锁
-//			osMutexAcquire(Vertical_MutexHandle, osWaitForever);
-//			dev_id = Vertical_Prop_ID[prop_idx];
-
-//			// 从 CAN_Prop[prop_idx] 结构体拆解数据到局部发送缓冲区
-//			tx_buf[0]  = CAN_Prop[prop_idx].Prop_Tx_Config;
-//			tx_buf[1]  = CAN_Prop[prop_idx].Prop_Tx_Mode;
-//			tx_buf[2]  = CAN_Prop[prop_idx].Prop_Tx_Direction;
-//			tx_buf[3]  = (uint8_t)(CAN_Prop[prop_idx].Prop_Tx_Ctl & 0xFF);
-//			tx_buf[4]  = (uint8_t)(CAN_Prop[prop_idx].Prop_Tx_Ctl >> 8);
-//			tx_buf[5]  = CAN_Prop[prop_idx].Prop_Tx_Curren_Range;  // 0x64;
-//			tx_buf[6]  = CAN_Prop[prop_idx].Prop_Tx_Start_Time;
-//			tx_buf[7]  = 0x00;
-
-//			// 2. 锁外执行CAN发送，不占用共享资源锁
-//			Prop_Ctrol.Manual_V_RES[prop_idx] = CAN1_Send_Msg(tx_buf, 8, dev_id + 0x0501EF70);
-//			osMutexRelease(Vertical_MutexHandle);
-//		  // 3. 下标轮询
-//		  prop_idx++;
-//			if(prop_idx >= 4)
-//			{
-//				prop_idx = 0;
-//			}
-
-//			// 4. 固定12ms单路间隔，4路一轮总周期≈48ms，与50ms控制任务适配
-//			vTaskDelayUntil(&xLastWakeTime, pdMS_TO_TICKS(12));
-//	}
-//}
 
 /**
 	* @brief  CAN接收FIFO0消息挂起中断回调函数
