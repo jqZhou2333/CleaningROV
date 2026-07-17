@@ -1,0 +1,73 @@
+# ========== STM32CubeIDE / Eclipse 专用忽略 ==========
+# 编译输出文件夹
+Debug/
+Release/
+build/
+.cproject
+.project
+.settings/
+.apt_generated/
+.stm32cubemx/
+*.launch
+*.pyc
+*.log
+
+# CubeMX生成临时文件
+*.ioc.bak
+MX_Device_*.txt
+
+# ========== Keil MDK 工程忽略 ==========
+# 编译输出、调试文件
+Objects/
+Listings/
+*.axf
+*.hex
+*.bin
+*.elf
+*.map
+*.scvd
+*.uvgui*
+*.bak
+*.crf
+*.d
+*.o
+*.sct
+*.tra
+*.dep
+*.lst
+*.htm
+
+# ========== FreeRTOS 多余架构源码（不删除本地，仅Git不上传） ==========
+# 只保留自己芯片对应的port，其余架构忽略
+Middlewares/Third_Party/FreeRTOS/Source/portable/*
+# 保留示例：CM4内核，按需修改 CM3/CM7/ARMv8M
+!Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/
+!Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/
+# 屏蔽其他内核端口
+Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM0/
+Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/
+Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/
+Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM23/
+Middlewares/Third_Party/FreeRTOS/Source/portable/MSVC-MingW/
+Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/
+Middlewares/Third_Party/FreeRTOS/Source/portable/IAR/
+
+# 多余内存管理方案（只留heap_4，其余忽略）
+Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_1.c
+Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_2.c
+Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_3.c
+Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_5.c
+
+# FreeRTOS无用demo、测试文件
+Middlewares/Third_Party/FreeRTOS/Demo/
+
+# ========== 系统、编辑器缓存文件 ==========
+# Windows
+Thumbs.db
+.DS_Store
+# VSCode
+.vscode/
+*.swp
+*.swo
+# Mac
+._*
